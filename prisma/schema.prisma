@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AudioClip {
+  id        String   @id @default(cuid())
+  title     String?
+  message   String?
+  filename  String
+  storedPath String
+  mimeType  String
+  fileSize  Int
+  duration     Float?
+  waveformPath String?
+  source       String   @default("upload")
+  createdAt    DateTime @default(now())
+  plays        Int      @default(0)
+}

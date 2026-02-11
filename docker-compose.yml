@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  audio:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=file:/app/data/audio.db
+      - NEXT_PUBLIC_BASE_URL=https://audio.laseryard.com
+    volumes:
+      - audio-uploads:/app/uploads
+      - audio-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  audio-uploads:
+  audio-data:
